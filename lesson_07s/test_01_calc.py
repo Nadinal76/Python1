@@ -1,8 +1,8 @@
-from calc_page import CalcPage
+from lesson_07s.calc_page import CalcPage
 
 
-def test_slow_calculator(chrome_page):
-    calc_page = CalcPage(chrome_page)
+def test_slow_calculator(chrome_driver):
+    calc_page = CalcPage(chrome_driver)
     calc_page.open()
     calc_page.set_delay(45)
 

@@ -1,22 +1,12 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
-class FormPage:
-    URL = "https://bonigarcia.dev"
-
-    FIELDS = {
-        "first_name": (By.NAME, "first-name"),
-        "last_name": (By.NAME, "last-name"),
-        "address": (By.NAME, "address"),
-        "email": (By.NAME, "e-mail"),
-        "phone": (By.NAME, "phone"),
-        "zip_code": (By.NAME, "zip-code"),
-        "city": (By.NAME, "city"),
-        "country": (By.NAME, "country"),
-        "job_position": (By.NAME, "job-position"),
-        "company": (By.NAME, "company"),
-    }
-    SUBMIT_BUTTON = (By.CSS_SELECTOR, "button[type='submit']")
+class CalcPage:
+    URL = "https://bonigarcia.dev/selenium-webdriver-java/slow-calculator.html"
+    DELAY_INPUT = (By.CSS_SELECTOR, "#delay")
+    SCREEN = (By.CSS_SELECTOR, ".screen")
 
     def __init__(self, driver):
         self.driver = driver
@@ -24,15 +14,18 @@ class FormPage:
     def open(self):
         self.driver.get(self.URL)
 
-    def fill_form(self, data: dict):
-        for field_name, value in data.items():
-            if value:
-                locator = self.FIELDS[field_name]
-                self.driver.find_element(*locator).send_keys(value)
+    def set_delay(self, seconds: int):
+        delay_field = self.driver.find_element(*self.DELAY_INPUT)
+        delay_field.clear()
+        delay_field.send_keys(str(seconds))
 
-    def submit(self):
-        self.driver.find_element(*self.SUBMIT_BUTTON).click()
+    def click_button(self, label: str):
+        button_locator = (By.XPATH, f"//span[text()='{label}']")
+        self.driver.find_element(*button_locator).click()
 
-    def get_field_bg_color(self, field_id: str) -> str:
-        element = self.driver.find_element(By.ID, field_id)
-        return element.value_of_css_property("background-color")
+    def get_result(self, expected_text: str, timeout: int = 50000) -> str:
+        wait = WebDriverWait(self.driver, timeout / 1000)
+        wait.until(
+            EC.text_to_be_present_in_element(self.SCREEN, expected_text)
+        )
+        return self.driver.find_element(*self.SCREEN).text
