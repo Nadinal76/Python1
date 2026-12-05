@@ -10,7 +10,9 @@ class ProjectsApi:
         }
 
     def create_project(self, payload: dict, custom_headers: dict = None):
-        headers = custom_headers if custom_headers is not None else self.headers
+        headers = (
+            custom_headers if custom_headers is not None else self.headers
+        )
         return requests.post(
             f"{self.base_url}/projects",
             json=payload,
@@ -18,14 +20,23 @@ class ProjectsApi:
         )
 
     def get_project(self, project_id: str, custom_headers: dict = None):
-        headers = custom_headers if custom_headers is not None else self.headers
+        headers = (
+            custom_headers if custom_headers is not None else self.headers
+        )
         return requests.get(
             f"{self.base_url}/projects/{project_id}",
             headers=headers
         )
 
-    def update_project(self, project_id: str, payload: dict, custom_headers: dict = None):
-        headers = custom_headers if custom_headers is not None else self.headers
+    def update_project(
+        self,
+        project_id: str,
+        payload: dict,
+        custom_headers: dict = None
+    ):
+        headers = (
+            custom_headers if custom_headers is not None else self.headers
+        )
         return requests.put(
             f"{self.base_url}/projects/{project_id}",
             json=payload,
