@@ -1,5 +1,5 @@
+allure-results/
+allure-report/
 __pycache__/
 *.pyc
 .pytest_cache/
-
-lesson_09/config.py
